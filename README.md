@@ -7,9 +7,10 @@ Static **3D** site for GitHub Pages. No build step, no trackers.
 - Mouse/touch parallax, scroll-driven camera (Earth sweeps across as you scroll), scroll-reveal panels, 3D tilt ship cards with cursor glow.
 - Performance/mobile: capped pixel ratio, fewer particles on small screens, pauses when tab hidden; `prefers-reduced-motion` renders one static frame; WebGL failure falls back to a gradient background. Content stays fully readable without WebGL.
 
-## Before publishing — fill placeholders
-- `[DEVELOPER NAME]`, `[CONTACT EMAIL]`, `[DD/MM/YYYY]` in `index.html`, `privacy.html`, `support.html`
-- `[PUBLISHER ID]` in `app-ads.txt` (Unity LevelPlay publisher ID)
+## Developer info (filled 2026-12-20)
+- Developer: TRAN VAN KHOA · Contact: support@tokucolle.com · Website: https://www.tokucolle.com/
+- Privacy effective date: 20/12/2026
+- `[PUBLISHER ID]` in `app-ads.txt` (Unity LevelPlay publisher ID) — the seller line is commented out until then, so the file is safe to publish as-is; uncomment it only with the real ID
 - Google Play button link in `index.html` when the store listing is live
 
 ## Push to GitHub

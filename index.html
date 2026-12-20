@@ -2,7 +2,7 @@
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Space Parasites: Earth Defense</title>
 <meta name="description" content="Space Parasites: Earth Defense — 3D arcade space shooter. Defend Earth from space parasites across 62 chapters.">
-<link rel="icon" href="assets/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600;700;800;900&family=Exo+2:wght@500;600;700;800&family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet"><link rel="icon" href="assets/favicon.png">
 <style>
 :root{--bg:#07031f;--card:rgba(23,16,56,.82);--gold:#ffc233;--mag:#ff3d8a;--cyan:#37e0ff;--txt:#f4f1ff;--mut:#c6bdf0}
 *{box-sizing:border-box}html{scroll-behavior:smooth}
@@ -48,16 +48,60 @@ footer{position:relative;z-index:2;border-top:1px solid rgba(122,92,255,.3);back
 [data-vi]{display:none}body.vi [data-en]{display:none}body.vi [data-vi]{display:revert}
 @media(max-width:760px){.hero{align-items:center;text-align:center;max-width:none}.shots img{height:380px}section.panel{padding:22px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.scroll-hint{animation:none}.reveal{opacity:1;transform:none;transition:none}}
+
+/* === Futuristic game theme v2 === */
+:root{--cyan:#37e0ff;--violet:#7c5cff}
+body{font-family:'Be Vietnam Pro','Exo 2',system-ui,sans-serif}
+h1,h2,.nav b,.cta,.lang button,.card h3,.ship div,.scroll-hint{font-family:'Orbitron','Exo 2','Be Vietnam Pro',sans-serif}
+h1{letter-spacing:.02em;filter:drop-shadow(0 0 22px rgba(255,61,138,.35))}
+h2{letter-spacing:.06em;text-transform:uppercase;background:linear-gradient(90deg,#fff,var(--cyan),var(--gold));-webkit-background-clip:text;background-clip:text;color:transparent}
+h2::after{content:"";display:block;height:3px;width:120px;margin-top:10px;border-radius:99px;background:linear-gradient(90deg,var(--cyan),var(--mag),var(--gold));box-shadow:0 0 16px rgba(55,224,255,.8)}
+header{border-bottom:1px solid rgba(55,224,255,.35);box-shadow:0 6px 30px rgba(0,0,0,.45)}
+.nav b{letter-spacing:.12em;text-transform:uppercase;font-size:15px}
+.nav a{position:relative;padding:8px 4px}
+.nav a::after{content:"";position:absolute;left:0;right:100%;bottom:2px;height:2px;background:linear-gradient(90deg,var(--cyan),var(--mag));transition:right .3s}
+.nav a:hover::after{right:0}
+.lang button{transition:.25s}.lang button:hover{border-color:var(--cyan);color:#fff;box-shadow:0 0 14px rgba(55,224,255,.55)}
+.hero .logo{border:2px solid rgba(55,224,255,.6);box-shadow:0 0 0 6px rgba(55,224,255,.08),0 0 44px rgba(124,92,255,.75),0 22px 50px rgba(0,0,0,.6);animation:floaty 4.5s ease-in-out infinite}
+@keyframes floaty{0%,100%{transform:translateY(0) rotate(-1deg)}50%{transform:translateY(-10px) rotate(1deg)}}
+.badge{display:inline-flex;gap:8px;align-items:center;margin-top:20px;padding:8px 16px;border-radius:999px;border:1px solid rgba(55,224,255,.55);background:rgba(10,20,60,.55);backdrop-filter:blur(8px);color:#bdf3ff;font-family:'Orbitron',sans-serif;font-size:12px;letter-spacing:.18em;text-transform:uppercase;box-shadow:0 0 18px rgba(55,224,255,.25)}
+.badge i{width:8px;height:8px;border-radius:50%;background:#37ff9a;box-shadow:0 0 12px #37ff9a;animation:pulse 1.6s infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.35}}
+.cta{position:relative;overflow:hidden;letter-spacing:.05em;text-transform:uppercase;border:1px solid rgba(255,255,255,.65);box-shadow:0 12px 38px rgba(255,170,0,.5),0 0 24px rgba(255,61,138,.35),inset 0 1px 0 #fff}
+.cta::after{content:"";position:absolute;top:0;left:-80%;width:50%;height:100%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.75),transparent);transform:skewX(-20deg);transition:left .6s}
+.cta:hover::after{left:130%}
+.cta:hover{box-shadow:0 16px 46px rgba(255,170,0,.65),0 0 36px rgba(255,61,138,.55),inset 0 1px 0 #fff}
+.cta.ghost{background:rgba(12,10,48,.55);color:#dff8ff;border:1px solid rgba(55,224,255,.7);box-shadow:0 0 22px rgba(55,224,255,.28);backdrop-filter:blur(8px);margin-left:12px}
+.cta.ghost:hover{box-shadow:0 0 36px rgba(55,224,255,.6)}
+section.panel{border:1px solid rgba(124,92,255,.5);box-shadow:0 30px 80px rgba(0,0,0,.55),inset 0 1px 0 rgba(255,255,255,.08)}
+.card{position:relative;overflow:hidden}
+.card::before{content:"";position:absolute;inset:0;background:linear-gradient(130deg,rgba(55,224,255,.14),transparent 45%,rgba(255,61,138,.12));pointer-events:none}
+.card:hover{box-shadow:0 18px 44px rgba(0,0,0,.5),0 0 26px rgba(255,194,51,.28)}
+.card h3{letter-spacing:.03em}
+.shots img{border:1px solid rgba(55,224,255,.45);box-shadow:0 20px 50px rgba(0,0,0,.55)}
+.ship:hover{box-shadow:0 22px 50px rgba(0,0,0,.55),0 0 30px rgba(255,194,51,.35)}
+.ship span{font-family:'Orbitron',sans-serif;letter-spacing:.06em}
+footer a{font-weight:700;text-decoration:none}footer a:hover{text-shadow:0 0 14px rgba(255,194,51,.9)}
+.doc{background:rgba(10,5,38,.66);backdrop-filter:blur(12px);border:1px solid rgba(124,92,255,.45);border-radius:28px;margin-top:28px;margin-bottom:40px;padding:38px 34px 56px;box-shadow:0 30px 80px rgba(0,0,0,.5)}
+.doc h1{font-size:clamp(30px,5vw,44px)}
+.doc h2{font-size:20px;margin:32px 0 8px}
+.doc h2::after{width:64px;height:2px}
+.info{border:1px solid rgba(55,224,255,.5);background:linear-gradient(150deg,rgba(18,32,84,.85),rgba(28,12,70,.85));border-radius:20px;padding:20px 22px;box-shadow:0 0 28px rgba(55,224,255,.18);line-height:1.9}
+.info b{color:#bdf3ff;font-family:'Exo 2',sans-serif;letter-spacing:.04em}
+.info a{font-weight:800}
+@media(max-width:760px){.cta.ghost{margin-left:0;margin-top:14px}.doc{padding:26px 20px 44px;border-radius:22px}}
+@media(prefers-reduced-motion:reduce){.hero .logo,.badge i{animation:none}}
 </style></head><body>
 <canvas id="bg3d" aria-hidden="true"></canvas><div class="vignette"></div>
-<header><div class="nav"><img src="assets/icon.png" alt="Space Parasites logo"><b>Space Parasites</b><a href="privacy.html">Privacy</a><a href="support.html">Support</a><div class="lang"><button data-l="en">EN</button><button data-l="vi">VI</button></div></div></header>
+<header><div class="nav"><img src="assets/icon.png" alt="Space Parasites logo"><b>Space Parasites</b><a href="privacy.html">Privacy</a><a href="support.html">Support</a><a href="https://www.tokucolle.com/" target="_blank" rel="noopener">tokucolle.com</a><div class="lang"><button data-l="en">EN</button><button data-l="vi">VI</button></div></div></header>
 <main>
 <section class="hero">
 <img class="logo" src="assets/icon.png" alt="Logo">
+<div class="badge"><i></i><span data-en>Arcade Space Shooter · Android</span><span data-vi>Bắn Súng Vũ Trụ · Android</span></div>
 <h1>SPACE PARASITES<br>EARTH DEFENSE</h1>
 <p class="sub" data-en>The viruses are coming for Earth. Pilot 11 evolving fighters, command drone pairs, break boss infection pods and hold the defense line across 62 chapters.</p>
 <p class="sub" data-vi>Vi-rút đang tiến về Trái Đất. Lái 11 chiến cơ tiến hóa, chỉ huy cặp drone, phá kén lây nhiễm của boss và giữ tuyến phòng thủ qua 62 chương.</p>
-<a class="cta" href="#" onclick="return false">▶ <span data-en>Google Play — Coming Soon</span><span data-vi>Google Play — Sắp Ra Mắt</span></a>
+<a class="cta" href="#" onclick="return false">▶ <span data-en>Google Play — Coming Soon</span><span data-vi>Google Play — Sắp Ra Mắt</span></a><a class="cta ghost" href="https://www.tokucolle.com/" target="_blank" rel="noopener">🌐 tokucolle.com</a>
 <div class="scroll-hint"><span data-en>Scroll to explore ↓</span><span data-vi>Cuộn để khám phá ↓</span></div>
 </section>
 
@@ -85,7 +129,7 @@ footer{position:relative;z-index:2;border-top:1px solid rgba(122,92,255,.3);back
 <div class="ship"><img src="assets/ships/void.webp" alt="Void Maw"><div>Void Maw</div><span>◆ 26,000</span></div>
 </div></section>
 </main>
-<footer>© <span class="ph">[DEVELOPER NAME]</span> · <a href="privacy.html">Privacy Policy</a> · <a href="support.html">Support</a></footer>
+<footer>© 2026 TRAN VAN KHOA · <a href="privacy.html">Privacy Policy</a> · <a href="support.html">Support</a> · <a href="https://www.tokucolle.com/" target="_blank" rel="noopener">www.tokucolle.com</a> · <a href="mailto:support@tokucolle.com">support@tokucolle.com</a></footer>
 
 <script src="assets/js/three.min.js"></script>
 <script>
