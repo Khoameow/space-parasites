@@ -32,3 +32,6 @@ Static **3D** site for GitHub Pages. No build step, no trackers.
 
 ## Custom domain (optional)
 Settings → Pages → Custom domain, add e.g. `spaceparasites.tokucolle.com`, then create the DNS CNAME record GitHub shows. GitHub will create a `CNAME` file in the repo.
+
+## Redesign 2026-12-20 (EkiGo style)
+Landing redesigned in EkiGo light-mint style: pill navigation, soft 3D rounded cards, phone mockups, stats, full feature sections (Earth Shield/infection pods, 11 ships + specials + evolution, 8 weapons, 10 drones, boss family specials, snake formations, Boss Rush/Endless, daily/check-in/achievements/leaderboard, FREE rewards, difficulty), screenshot gallery, FAQ and CTA. Tasteful Three.js hero (Earth, orbiting ships, viruses) inside a mint card. Privacy/Support restyled to match, full developer info kept.

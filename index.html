@@ -1,329 +1,250 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Space Parasites: Earth Defense</title>
-<meta name="description" content="Space Parasites: Earth Defense — 3D arcade space shooter. Defend Earth from space parasites across 62 chapters.">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600;700;800;900&family=Exo+2:wght@500;600;700;800&family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet"><link rel="icon" href="assets/favicon.png">
+<title>Space Parasites: Earth Defense — by TRAN VAN KHOA</title>
+<meta name="description" content="Space Parasites: Earth Defense — friendly arcade space shooter. 62 chapters, 310 stages, 96 bosses, 11 evolving ships.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="icon" href="assets/favicon.png">
 <style>
-:root{--bg:#07031f;--card:rgba(23,16,56,.82);--gold:#ffc233;--mag:#ff3d8a;--cyan:#37e0ff;--txt:#f4f1ff;--mut:#c6bdf0}
+:root{--mint:#e9fbf3;--mint2:#d3f6e4;--teal:#0dbd8b;--teal-d:#078a64;--ink:#12312a;--mut:#4d6f66;--gold:#ffb703;--pink:#ff5d8f;--card:#fff;--shadow:0 18px 40px rgba(7,138,100,.14),0 4px 0 rgba(7,138,100,.10)}
 *{box-sizing:border-box}html{scroll-behavior:smooth}
-body{margin:0;font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;background:var(--bg);color:var(--txt);overflow-x:hidden}
-#bg3d{position:fixed;inset:0;z-index:0;display:block}
-.vignette{position:fixed;inset:0;z-index:1;pointer-events:none;background:radial-gradient(120% 90% at 50% 40%,transparent 55%,rgba(3,1,18,.75) 100%)}
-a{color:var(--gold)}
-header{position:fixed;top:0;left:0;right:0;z-index:10;background:rgba(7,3,31,.55);backdrop-filter:blur(10px);border-bottom:1px solid rgba(122,92,255,.25)}
-.nav{max-width:1160px;margin:auto;display:flex;align-items:center;gap:16px;padding:12px 20px}
-.nav img{width:40px;height:40px;border-radius:10px}.nav b{flex:1;letter-spacing:.04em}
-.nav a{text-decoration:none;color:var(--txt);font-weight:600}
-.lang button{background:transparent;color:var(--mut);border:1px solid #4a3a8a;border-radius:999px;padding:6px 14px;cursor:pointer;font-weight:700}
-.lang button.on{background:var(--gold);color:#241300;border-color:var(--gold)}
-main{position:relative;z-index:2;max-width:1160px;margin:auto;padding:0 20px 60px}
-.hero{min-height:100svh;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;padding:120px 0 60px;max-width:640px}
-.hero .logo{width:92px;border-radius:22px;box-shadow:0 18px 50px rgba(0,0,0,.6)}
-h1{font-size:clamp(42px,7vw,76px);line-height:1.0;margin:18px 0;background:linear-gradient(90deg,#fff,var(--gold),var(--mag));-webkit-background-clip:text;background-clip:text;color:transparent;text-shadow:none}
-.sub{color:var(--mut);font-size:20px;line-height:1.55;text-shadow:0 2px 14px rgba(0,0,0,.8)}
-.cta{display:inline-block;margin-top:24px;background:linear-gradient(180deg,#ffd95e,#ff9d1c);color:#241300;font-weight:900;padding:17px 32px;border-radius:999px;text-decoration:none;box-shadow:0 10px 34px rgba(255,170,0,.45);transition:transform .2s}
-.cta:hover{transform:translateY(-3px) scale(1.03)}
-.scroll-hint{margin-top:44px;color:var(--mut);font-size:14px;letter-spacing:.18em;text-transform:uppercase;animation:bob 2.2s ease-in-out infinite}
-@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(8px)}}
-section.panel{background:rgba(10,5,38,.72);backdrop-filter:blur(12px);border:1px solid rgba(122,92,255,.35);border-radius:28px;padding:34px;margin:26px 0;box-shadow:0 30px 80px rgba(0,0,0,.5)}
-h2{font-size:34px;margin:0 0 20px}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px}
-.card{background:linear-gradient(180deg,rgba(38,24,96,.9),var(--card));border:1px solid #3a2a7a;border-radius:20px;padding:20px;transition:transform .25s,border-color .25s}
-.card:hover{transform:translateY(-5px);border-color:var(--gold)}
-.card h3{margin:0 0 8px}.card p{color:var(--mut);line-height:1.5;margin:0}
-.shots{display:flex;gap:16px;overflow-x:auto;padding-bottom:12px;scroll-snap-type:x mandatory}
-.shots img{height:460px;border-radius:20px;border:1px solid #3a2a7a;scroll-snap-align:center;transition:transform .3s}
-.shots img:hover{transform:scale(1.03) rotate(-1deg)}
-.ships{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:16px;perspective:900px}
-.ship{position:relative;background:linear-gradient(160deg,rgba(46,30,110,.95),rgba(18,11,52,.95));border:1px solid #3a2a7a;border-radius:20px;padding:18px 14px;text-align:center;transform-style:preserve-3d;will-change:transform;transition:border-color .25s;overflow:hidden}
-.ship::after{content:"";position:absolute;inset:0;background:radial-gradient(320px circle at var(--mx,50%) var(--my,50%),rgba(255,210,90,.22),transparent 60%);pointer-events:none}
-.ship:hover{border-color:var(--gold)}
-.ship img{height:118px;object-fit:contain;transform:translateZ(38px);filter:drop-shadow(0 16px 18px rgba(0,0,0,.55))}
-.ship div{font-weight:800;margin-top:10px;transform:translateZ(24px)}
-.ship span{color:var(--gold);font-size:13px;font-weight:700}
-.reveal{opacity:0;transform:translateY(36px);transition:opacity .7s ease,transform .7s ease}
-.reveal.in{opacity:1;transform:none}
-footer{position:relative;z-index:2;border-top:1px solid rgba(122,92,255,.3);background:rgba(7,3,31,.7);backdrop-filter:blur(8px);padding:26px 20px;color:var(--mut);text-align:center}
-.ph{background:#3a2a00;color:var(--gold);padding:1px 7px;border-radius:6px;font-weight:700}
+body{margin:0;font-family:'Be Vietnam Pro',system-ui,sans-serif;background:linear-gradient(180deg,var(--mint),#f7fffb 40%,var(--mint));color:var(--ink);overflow-x:hidden}
+h1,h2,h3,.btn,.pill,.price{font-family:'Baloo 2','Be Vietnam Pro',sans-serif}
+a{color:var(--teal-d)}
+header{position:sticky;top:12px;z-index:20;max-width:1180px;margin:12px auto 0;padding:0 16px}
+.nav{display:flex;align-items:center;gap:14px;background:rgba(255,255,255,.92);backdrop-filter:blur(10px);border-radius:999px;padding:10px 18px 10px 12px;box-shadow:var(--shadow)}
+.brand{display:flex;align-items:center;gap:12px;flex:1;text-decoration:none;color:var(--ink);border-radius:999px;padding:2px 10px 2px 2px}
+.brand img{width:44px;height:44px;border-radius:14px}.brand b{font-family:'Baloo 2';font-size:19px;letter-spacing:.02em}
+.brand:hover{background:var(--mint2)}
+.nav>a:not(.brand){text-decoration:none;font-weight:700;color:var(--mut);padding:8px 6px}.nav>a:not(.brand):hover{color:var(--teal-d)}
+.lang{display:flex;background:var(--mint2);border-radius:999px;padding:3px}
+.lang button{border:0;background:transparent;padding:7px 15px;border-radius:999px;font-weight:800;cursor:pointer;color:var(--mut);font-family:'Baloo 2'}
+.lang button.on{background:var(--teal);color:#fff;box-shadow:0 4px 12px rgba(13,189,139,.45)}
+main{max-width:1180px;margin:auto;padding:0 20px 70px}
+.hero{display:grid;grid-template-columns:1.05fr .95fr;gap:36px;align-items:center;padding:64px 0 30px;position:relative}
+.blob{position:absolute;border-radius:50%;filter:blur(2px);opacity:.55;pointer-events:none}
+.pill{display:inline-flex;align-items:center;gap:8px;background:#fff;border:2px solid var(--mint2);color:var(--teal-d);border-radius:999px;padding:8px 18px;font-weight:800;box-shadow:0 6px 18px rgba(7,138,100,.12)}
+.pill i{width:9px;height:9px;border-radius:50%;background:var(--teal);animation:pulse 1.6s infinite}
+@keyframes pulse{50%{opacity:.3}}
+h1{font-size:clamp(44px,6.4vw,76px);line-height:1.02;margin:20px 0 14px}
+h1 .grad{background:linear-gradient(92deg,var(--teal),#00a8cc 55%,var(--pink));-webkit-background-clip:text;background-clip:text;color:transparent}
+.sub{font-size:19px;line-height:1.65;color:var(--mut);max-width:560px}
+.btnrow{display:flex;flex-wrap:wrap;gap:14px;margin-top:28px}
+.btn{display:inline-flex;align-items:center;gap:9px;text-decoration:none;border-radius:999px;padding:16px 30px;font-size:18px;font-weight:800;transition:transform .2s,box-shadow .2s}
+.btn.primary{background:linear-gradient(180deg,#17d69f,var(--teal-d));color:#fff;box-shadow:0 10px 26px rgba(13,189,139,.45),0 5px 0 #056b4c}
+.btn.primary:hover{transform:translateY(-3px)}
+.btn.soft{background:#fff;color:var(--teal-d);box-shadow:var(--shadow)}.btn.soft:hover{transform:translateY(-3px)}
+.badges{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
+.badge{background:#fff;border-radius:999px;padding:9px 16px;font-weight:700;font-size:14px;box-shadow:0 6px 16px rgba(7,138,100,.10)}
+.hero-visual{position:relative;min-height:560px}
+#bg3d{position:absolute;inset:0;width:100%;height:100%;border-radius:44px;background:radial-gradient(600px 420px at 70% 20%,#b8f3dc,transparent),linear-gradient(160deg,#d9fbe9,#eaf6ff);box-shadow:var(--shadow)}
+.phone-hero{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%) rotate(-3deg);width:min(300px,62vw);border-radius:40px;border:10px solid #17352e;box-shadow:0 34px 70px rgba(18,49,42,.35);animation:floaty 5s ease-in-out infinite}
+@keyframes floaty{50%{transform:translate(-50%,-53%) rotate(-1deg)}}
+.float-chip{position:absolute;background:#fff;border-radius:20px;padding:12px 18px;font-weight:800;box-shadow:var(--shadow);animation:floaty2 4.4s ease-in-out infinite}
+@keyframes floaty2{50%{transform:translateY(-10px)}}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:16px;margin:26px 0 10px}
+.stat{background:#fff;border-radius:28px;padding:26px 18px;text-align:center;box-shadow:var(--shadow)}
+.stat b{display:block;font-family:'Baloo 2';font-size:42px;color:var(--teal-d);line-height:1}
+.stat span{color:var(--mut);font-weight:600}
+section{padding:56px 0 6px}
+.kicker{color:var(--teal-d);font-weight:800;letter-spacing:.14em;text-transform:uppercase;font-size:13px}
+h2{font-size:clamp(32px,4.4vw,48px);margin:8px 0 12px;line-height:1.1}
+.lead{color:var(--mut);font-size:18px;line-height:1.65;max-width:760px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:18px;margin-top:28px}
+.card{background:var(--card);border-radius:30px;padding:28px;box-shadow:var(--shadow);transition:transform .25s}
+.card:hover{transform:translateY(-6px) rotate(-.4deg)}
+.ic{width:58px;height:58px;border-radius:20px;background:linear-gradient(150deg,var(--mint2),#fff3d6);display:grid;place-items:center;font-size:29px;box-shadow:inset 0 -4px 0 rgba(7,138,100,.14)}
+.card h3{font-size:22px;margin:16px 0 8px}.card p{color:var(--mut);line-height:1.6;margin:0}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:28px;align-items:center;margin-top:28px}
+.panel{background:#fff;border-radius:36px;padding:34px;box-shadow:var(--shadow)}
+.panel img.shot{width:100%;border-radius:28px;display:block}
+.chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+.chip{background:var(--mint);border:2px solid var(--mint2);border-radius:999px;padding:9px 16px;font-weight:700}
+.timeline{margin-top:30px;display:grid;gap:0}
+.step{display:flex;gap:18px;padding:18px 6px;border-bottom:2px dashed var(--mint2)}
+.step:last-child{border:0}
+.num{flex:none;width:48px;height:48px;border-radius:50%;background:linear-gradient(180deg,#17d69f,var(--teal-d));color:#fff;display:grid;place-items:center;font-family:'Baloo 2';font-weight:800;font-size:20px;box-shadow:0 6px 16px rgba(13,189,139,.4)}
+.step h3{margin:4px 0 4px;font-size:20px}.step p{margin:0;color:var(--mut);line-height:1.55}
+.ships{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:18px;margin-top:28px;perspective:900px}
+.ship{background:#fff;border-radius:30px;padding:22px 16px;text-align:center;box-shadow:var(--shadow);transform-style:preserve-3d;transition:transform .2s}
+.ship img{height:112px;object-fit:contain;filter:drop-shadow(0 14px 14px rgba(18,49,42,.25));transform:translateZ(30px)}
+.ship h3{font-size:17px;margin:12px 0 4px}.ship p{color:var(--mut);margin:0 0 12px;font-size:14px}
+.price{background:linear-gradient(180deg,#ffd95e,var(--gold));color:#5c3d00;border-radius:999px;padding:6px 16px;font-weight:800;display:inline-block;box-shadow:0 5px 14px rgba(255,183,3,.45)}
+.gallery{display:flex;gap:20px;overflow-x:auto;padding:28px 4px 18px;scroll-snap-type:x mandatory}
+.phone{flex:none;width:230px;margin:0;scroll-snap-align:center;text-align:center}
+.phone img{width:100%;border-radius:34px;border:8px solid #17352e;box-shadow:0 24px 48px rgba(18,49,42,.28);transition:transform .3s}
+.phone:hover img{transform:translateY(-8px) rotate(-1.5deg)}
+.phone figcaption{font-weight:700;color:var(--mut);margin-top:12px}
+.faq{background:#fff;border-radius:24px;padding:20px 26px;margin-top:14px;box-shadow:var(--shadow)}
+.faq summary{font-family:'Baloo 2';font-size:19px;font-weight:800;cursor:pointer}
+.faq p{color:var(--mut);line-height:1.65}
+.cta-band{margin-top:64px;background:linear-gradient(135deg,#0dbd8b,#00a8cc 60%,#7c5cff);border-radius:44px;padding:56px 40px;text-align:center;color:#fff;box-shadow:0 30px 70px rgba(0,168,204,.35)}
+.cta-band h2{color:#fff}.cta-band p{opacity:.92;font-size:18px;max-width:620px;margin:auto;line-height:1.65}
+.cta-band .btn.primary{background:#fff;color:var(--teal-d);box-shadow:0 10px 26px rgba(0,0,0,.25),0 5px 0 rgba(0,0,0,.18);margin-top:26px}
+footer{max-width:1180px;margin:50px auto 0;padding:30px 20px 44px;text-align:center;color:var(--mut);line-height:2}
+footer a{font-weight:700;text-decoration:none}
+.reveal{opacity:0;transform:translateY(30px);transition:opacity .65s,transform .65s}.reveal.in{opacity:1;transform:none}
 [data-vi]{display:none}body.vi [data-en]{display:none}body.vi [data-vi]{display:revert}
-@media(max-width:760px){.hero{align-items:center;text-align:center;max-width:none}.shots img{height:380px}section.panel{padding:22px}}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.scroll-hint{animation:none}.reveal{opacity:1;transform:none;transition:none}}
-
-/* === Futuristic game theme v2 === */
-:root{--cyan:#37e0ff;--violet:#7c5cff}
-body{font-family:'Be Vietnam Pro','Exo 2',system-ui,sans-serif}
-h1,h2,.nav b,.cta,.lang button,.card h3,.ship div,.scroll-hint{font-family:'Orbitron','Exo 2','Be Vietnam Pro',sans-serif}
-h1{letter-spacing:.02em;filter:drop-shadow(0 0 22px rgba(255,61,138,.35))}
-h2{letter-spacing:.06em;text-transform:uppercase;background:linear-gradient(90deg,#fff,var(--cyan),var(--gold));-webkit-background-clip:text;background-clip:text;color:transparent}
-h2::after{content:"";display:block;height:3px;width:120px;margin-top:10px;border-radius:99px;background:linear-gradient(90deg,var(--cyan),var(--mag),var(--gold));box-shadow:0 0 16px rgba(55,224,255,.8)}
-header{border-bottom:1px solid rgba(55,224,255,.35);box-shadow:0 6px 30px rgba(0,0,0,.45)}
-.nav b{letter-spacing:.12em;text-transform:uppercase;font-size:15px}
-.nav a{position:relative;padding:8px 4px}
-.nav a::after{content:"";position:absolute;left:0;right:100%;bottom:2px;height:2px;background:linear-gradient(90deg,var(--cyan),var(--mag));transition:right .3s}
-.nav a:hover::after{right:0}
-.lang button{transition:.25s}.lang button:hover{border-color:var(--cyan);color:#fff;box-shadow:0 0 14px rgba(55,224,255,.55)}
-.hero .logo{border:2px solid rgba(55,224,255,.6);box-shadow:0 0 0 6px rgba(55,224,255,.08),0 0 44px rgba(124,92,255,.75),0 22px 50px rgba(0,0,0,.6);animation:floaty 4.5s ease-in-out infinite}
-@keyframes floaty{0%,100%{transform:translateY(0) rotate(-1deg)}50%{transform:translateY(-10px) rotate(1deg)}}
-.badge{display:inline-flex;gap:8px;align-items:center;margin-top:20px;padding:8px 16px;border-radius:999px;border:1px solid rgba(55,224,255,.55);background:rgba(10,20,60,.55);backdrop-filter:blur(8px);color:#bdf3ff;font-family:'Orbitron',sans-serif;font-size:12px;letter-spacing:.18em;text-transform:uppercase;box-shadow:0 0 18px rgba(55,224,255,.25)}
-.badge i{width:8px;height:8px;border-radius:50%;background:#37ff9a;box-shadow:0 0 12px #37ff9a;animation:pulse 1.6s infinite}
-@keyframes pulse{0%,100%{opacity:1}50%{opacity:.35}}
-.cta{position:relative;overflow:hidden;letter-spacing:.05em;text-transform:uppercase;border:1px solid rgba(255,255,255,.65);box-shadow:0 12px 38px rgba(255,170,0,.5),0 0 24px rgba(255,61,138,.35),inset 0 1px 0 #fff}
-.cta::after{content:"";position:absolute;top:0;left:-80%;width:50%;height:100%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.75),transparent);transform:skewX(-20deg);transition:left .6s}
-.cta:hover::after{left:130%}
-.cta:hover{box-shadow:0 16px 46px rgba(255,170,0,.65),0 0 36px rgba(255,61,138,.55),inset 0 1px 0 #fff}
-.cta.ghost{background:rgba(12,10,48,.55);color:#dff8ff;border:1px solid rgba(55,224,255,.7);box-shadow:0 0 22px rgba(55,224,255,.28);backdrop-filter:blur(8px);margin-left:12px}
-.cta.ghost:hover{box-shadow:0 0 36px rgba(55,224,255,.6)}
-section.panel{border:1px solid rgba(124,92,255,.5);box-shadow:0 30px 80px rgba(0,0,0,.55),inset 0 1px 0 rgba(255,255,255,.08)}
-.card{position:relative;overflow:hidden}
-.card::before{content:"";position:absolute;inset:0;background:linear-gradient(130deg,rgba(55,224,255,.14),transparent 45%,rgba(255,61,138,.12));pointer-events:none}
-.card:hover{box-shadow:0 18px 44px rgba(0,0,0,.5),0 0 26px rgba(255,194,51,.28)}
-.card h3{letter-spacing:.03em}
-.shots img{border:1px solid rgba(55,224,255,.45);box-shadow:0 20px 50px rgba(0,0,0,.55)}
-.ship:hover{box-shadow:0 22px 50px rgba(0,0,0,.55),0 0 30px rgba(255,194,51,.35)}
-.ship span{font-family:'Orbitron',sans-serif;letter-spacing:.06em}
-footer a{font-weight:700;text-decoration:none}footer a:hover{text-shadow:0 0 14px rgba(255,194,51,.9)}
-.doc{background:rgba(10,5,38,.66);backdrop-filter:blur(12px);border:1px solid rgba(124,92,255,.45);border-radius:28px;margin-top:28px;margin-bottom:40px;padding:38px 34px 56px;box-shadow:0 30px 80px rgba(0,0,0,.5)}
-.doc h1{font-size:clamp(30px,5vw,44px)}
-.doc h2{font-size:20px;margin:32px 0 8px}
-.doc h2::after{width:64px;height:2px}
-.info{border:1px solid rgba(55,224,255,.5);background:linear-gradient(150deg,rgba(18,32,84,.85),rgba(28,12,70,.85));border-radius:20px;padding:20px 22px;box-shadow:0 0 28px rgba(55,224,255,.18);line-height:1.9}
-.info b{color:#bdf3ff;font-family:'Exo 2',sans-serif;letter-spacing:.04em}
-.info a{font-weight:800}
-@media(max-width:760px){.cta.ghost{margin-left:0;margin-top:14px}.doc{padding:26px 20px 44px;border-radius:22px}}
-@media(prefers-reduced-motion:reduce){.hero .logo,.badge i{animation:none}}
+@media(max-width:900px){.hero,.split{grid-template-columns:1fr}.hero{text-align:center;padding-top:44px}.sub{margin:auto}.btnrow,.badges{justify-content:center}.hero-visual{min-height:520px}.nav>a:not(.brand){display:none}}
+@media(prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}.phone-hero,.float-chip,.pill i{animation:none}html{scroll-behavior:auto}}
 </style></head><body>
-<canvas id="bg3d" aria-hidden="true"></canvas><div class="vignette"></div>
-<header><div class="nav"><img src="assets/icon.png" alt="Space Parasites logo"><b>Space Parasites</b><a href="privacy.html">Privacy</a><a href="support.html">Support</a><a href="https://www.tokucolle.com/" target="_blank" rel="noopener">tokucolle.com</a><div class="lang"><button data-l="en">EN</button><button data-l="vi">VI</button></div></div></header>
+<header><div class="nav"><a class="brand" href="index.html" aria-label="Space Parasites — Home"><img src="assets/icon.png" alt=""><b>Space Parasites</b></a>
+<a href="#features"><span data-en>Features</span><span data-vi>Tính năng</span></a><a href="#ships"><span data-en>Ships</span><span data-vi>Chiến cơ</span></a><a href="#gallery"><span data-en>Screenshots</span><span data-vi>Ảnh game</span></a>
+<a href="privacy.html">Privacy</a><a href="support.html">Support</a><a href="https://www.tokucolle.com/" target="_blank" rel="noopener">tokucolle.com</a>
+<div class="lang"><button data-l="en">EN</button><button data-l="vi">VI</button></div></div></header>
 <main>
 <section class="hero">
-<img class="logo" src="assets/icon.png" alt="Logo">
-<div class="badge"><i></i><span data-en>Arcade Space Shooter · Android</span><span data-vi>Bắn Súng Vũ Trụ · Android</span></div>
-<h1>SPACE PARASITES<br>EARTH DEFENSE</h1>
-<p class="sub" data-en>The viruses are coming for Earth. Pilot 11 evolving fighters, command drone pairs, break boss infection pods and hold the defense line across 62 chapters.</p>
-<p class="sub" data-vi>Vi-rút đang tiến về Trái Đất. Lái 11 chiến cơ tiến hóa, chỉ huy cặp drone, phá kén lây nhiễm của boss và giữ tuyến phòng thủ qua 62 chương.</p>
-<a class="cta" href="#" onclick="return false">▶ <span data-en>Google Play — Coming Soon</span><span data-vi>Google Play — Sắp Ra Mắt</span></a><a class="cta ghost" href="https://www.tokucolle.com/" target="_blank" rel="noopener">🌐 tokucolle.com</a>
-<div class="scroll-hint"><span data-en>Scroll to explore ↓</span><span data-vi>Cuộn để khám phá ↓</span></div>
+<div class="blob" style="width:260px;height:260px;background:#b8f3dc;top:-40px;left:-90px"></div>
+<div>
+<span class="pill"><i></i><span data-en>Arcade Space Shooter · Android</span><span data-vi>Bắn Súng Vũ Trụ · Android</span></span>
+<h1>SPACE PARASITES<br><span class="grad">EARTH DEFENSE</span></h1>
+<p class="sub"><span data-en>The viruses are coming for Earth! Pilot 11 evolving fighters, command drone pairs, break boss infection pods and hold the defense line — friendly, fast and full of rewards.</span><span data-vi>Vi-rút đang tiến về Trái Đất! Lái 11 chiến cơ tiến hóa, chỉ huy cặp drone, phá kén lây nhiễm của boss và giữ tuyến phòng thủ — thân thiện, nhanh và đầy phần thưởng.</span></p>
+<div class="btnrow"><a class="btn primary" href="#" onclick="return false">▶ <span data-en>Google Play — Coming Soon</span><span data-vi>Google Play — Sắp Ra Mắt</span></a>
+<a class="btn soft" href="#features"><span data-en>Explore features ↓</span><span data-vi>Khám phá tính năng ↓</span></a></div>
+<div class="badges"><span class="badge">🌍 <span data-en>EN / VI</span><span data-vi>VI / EN</span></span><span class="badge">🎁 <span data-en>Free to play</span><span data-vi>Chơi miễn phí</span></span><span class="badge">👾 96 Bosses</span><span class="badge">🏆 <span data-en>43 Achievements</span><span data-vi>43 Thành tựu</span></span></div>
+</div>
+<div class="hero-visual"><canvas id="bg3d" aria-hidden="true"></canvas>
+<img class="phone-hero" src="assets/shots/home.jpg" alt="Space Parasites home screen">
+<span class="float-chip" style="top:8%;left:4%">🛡️ Earth Shield</span>
+<span class="float-chip" style="bottom:10%;right:3%;animation-delay:1.2s">◆ <span data-en>Daily rewards</span><span data-vi>Thưởng hằng ngày</span></span>
+<span class="float-chip" style="top:14%;right:5%;animation-delay:.6s">👾 Boss Rush</span>
+</div>
 </section>
 
-<section class="panel reveal"><h2 data-en>Features</h2><h2 data-vi>Tính Năng</h2><div class="grid">
-<div class="card"><h3 data-en>62 Chapters · 310 Stages</h3><h3 data-vi>62 Chương · 310 Màn</h3><p data-en>Defend Earth from space parasites across space, Earth and inside the body — then endless generated bosses from chapter 63.</p><p data-vi>Bảo vệ Trái Đất khỏi ký sinh trùng vũ trụ ở không gian, Trái Đất và trong cơ thể — rồi boss vô tận từ chương 63.</p></div>
-<div class="card"><h3 data-en>Boss Rush &amp; Endless</h3><h3 data-vi>Đấu Trùm &amp; Vô Tận</h3><p data-en>Chain boss fights back-to-back or survive escalating waves. Every boss family has its own named special weapon.</p><p data-vi>Đánh boss liên hoàn hoặc sống sót qua sóng quái tăng dần. Mỗi họ boss có vũ khí đặc biệt riêng.</p></div>
-<div class="card"><h3 data-en>11 Ships · 8 Weapons · 10 Drones</h3><h3 data-vi>11 Tàu · 8 Vũ Khí · 10 Drone</h3><p data-en>Evolve ships through 5 tiers, unlock specials like Void Rift black hole and Fire Feather Rain.</p><p data-vi>Tiến hóa tàu 5 dạng, mở chiêu hố đen Void Rift và Mưa Lông Lửa.</p></div>
-<div class="card"><h3 data-en>Daily Missions &amp; Check-in</h3><h3 data-vi>Nhiệm Vụ &amp; Điểm Danh</h3><p data-en>Daily missions, 7-day check-in, 43 achievements and leaderboards keep every run rewarding.</p><p data-vi>Nhiệm vụ hằng ngày, điểm danh 7 ngày, 43 thành tựu và bảng xếp hạng.</p></div>
+<div class="stats">
+<div class="stat reveal"><b>62</b><span><span data-en>Chapters</span><span data-vi>Chương</span></span></div>
+<div class="stat reveal"><b>310</b><span><span data-en>Stages</span><span data-vi>Màn chơi</span></span></div>
+<div class="stat reveal"><b>96</b><span>Bosses</span></div>
+<div class="stat reveal"><b>11</b><span><span data-en>Ships</span><span data-vi>Chiến cơ</span></span></div>
+<div class="stat reveal"><b>8+10</b><span><span data-en>Weapons & drones</span><span data-vi>Vũ khí & drone</span></span></div>
+<div class="stat reveal"><b>∞</b><span><span data-en>Endless bosses</span><span data-vi>Boss vô tận</span></span></div>
+</div>
+
+<section id="features">
+<span class="kicker"><span data-en>Features</span><span data-vi>Tính năng</span></span>
+<h2><span data-en>Everything you need to defend Earth</span><span data-vi>Mọi thứ bạn cần để bảo vệ Trái Đất</span></h2>
+<p class="lead"><span data-en>Space, Earth and inside-the-body battlefields, each with its own monsters and bosses.</span><span data-vi>Chiến trường không gian, Trái Đất và trong cơ thể — mỗi nơi có quái và boss riêng.</span></p>
+<div class="grid">
+<article class="card reveal"><div class="ic">🛡️</div><h3><span data-en>Earth Shield & Infection Pods</span><span data-vi>Khiên Trái Đất & Kén Lây Nhiễm</span></h3><p><span data-en>Enemies that cross the defense line drain the Earth Shield. Bosses launch shootable infection pods — break them before they land. Shield at zero means replay the stage.</span><span data-vi>Quái vượt tuyến phòng thủ sẽ trừ Khiên Trái Đất. Boss phóng kén lây nhiễm bắn phá được — phá trước khi chạm đất. Khiên về 0 là phải chơi lại màn.</span></p></article>
+<article class="card reveal"><div class="ic">👑</div><h3><span data-en>Boss Family Specials</span><span data-vi>Chiêu Đặc Biệt Theo Họ Boss</span></h3><p><span data-en>10 named special weapons across all 96 bosses — Gravity Well, Meteor Rain, Acid Mist, Solar Sweep and more, always telegraphed so you can dodge.</span><span data-vi>10 vũ khí đặc biệt có tên cho cả 96 boss — Giếng Trọng Lực, Mưa Thiên Thạch, Sương Axit, Tia Mặt Trời Quét… luôn có cảnh báo để né.</span></p></article>
+<article class="card reveal"><div class="ic">🐍</div><h3><span data-en>Snake Formations</span><span data-vi>Đội Hình Rắn</span></h3><p><span data-en>Chain formations slither and spiral across the screen with a tough leader — destroy the head and the chain scatters.</span><span data-vi>Đội hình dây chuyền uốn lượn, xoắn ốc với con đầu đàn cứng cáp — hạ đầu đàn là cả dây tan tác.</span></p></article>
+<article class="card reveal"><div class="ic">🔥</div><h3><span data-en>Boss Rush & Endless</span><span data-vi>Đấu Trùm Liên Hoàn & Vô Tận</span></h3><p><span data-en>Chain bosses back-to-back with rising power, or survive endless waves with a boss every ~90 seconds. Milestone diamond rewards in both.</span><span data-vi>Đánh boss liên hoàn ngày càng mạnh, hoặc sống sót sóng vô tận với boss mỗi ~90 giây. Cả hai đều có thưởng kim cương theo mốc.</span></p></article>
+<article class="card reveal"><div class="ic">📅</div><h3><span data-en>Daily Missions & Check-in</span><span data-vi>Nhiệm Vụ & Điểm Danh</span></h3><p><span data-en>3 daily missions worth 35◆ a day plus a 7-day check-in cycle up to 30◆ and a bomb. Fixed rewards, never random.</span><span data-vi>3 nhiệm vụ mỗi ngày trị giá 35◆ và điểm danh 7 ngày tới 30◆ kèm bom. Thưởng cố định, không ngẫu nhiên.</span></p></article>
+<article class="card reveal"><div class="ic">🏅</div><h3><span data-en>Achievements & Leaderboard</span><span data-vi>Thành Tựu & Bảng Xếp Hạng</span></h3><p><span data-en>43 achievements with diamond rewards and a local leaderboard for every difficulty and mode.</span><span data-vi>43 thành tựu nhận kim cương và bảng xếp hạng cho từng độ khó, từng chế độ.</span></p></article>
+<article class="card reveal"><div class="ic">🎁</div><h3><span data-en>FREE Rewards</span><span data-vi>Phần Thưởng FREE</span></h3><p><span data-en>Optional rewarded ads give fixed diamonds and unlock ships and drones — up to Golden Citadel at 900 views. No daily cap, just a short cooldown.</span><span data-vi>Xem quảng cáo nhận thưởng tùy chọn để nhận kim cương cố định, mở khóa tàu và drone — tới Golden Citadel ở 900 lượt. Không giới hạn ngày.</span></p></article>
+<article class="card reveal"><div class="ic">🎚️</div><h3><span data-en>3 Difficulties</span><span data-vi>3 Độ Khó</span></h3><p><span data-en>Normal, Hard and Crazy — tougher enemies, bigger scores, separate boss pools and earlier enrage.</span><span data-vi>Thường, Khó và Cực khó — quái cứng hơn, điểm cao hơn, boss riêng và nổi giận sớm hơn.</span></p></article>
+<article class="card reveal"><div class="ic">✨</div><h3><span data-en>Temporary Fighter Drops</span><span data-vi>Rơi Chiến Cơ Tạm Thời</span></h3><p><span data-en>Rare drops let you fly a premium ship with its special attack for the rest of the stage.</span><span data-vi>Vật phẩm hiếm cho bạn lái tàu cao cấp kèm chiêu đặc biệt đến hết màn.</span></p></article>
 </div></section>
 
-<section class="panel reveal"><h2 data-en>Screenshots</h2><h2 data-vi>Ảnh Chụp Màn Hình</h2>
-<div class="shots"><img src="assets/shots/home.jpg" alt="home" loading="lazy"><img src="assets/shots/equipment.jpg" alt="equipment" loading="lazy"><img src="assets/shots/map.jpg" alt="map" loading="lazy"><img src="assets/shots/bossrush.jpg" alt="bossrush" loading="lazy"><img src="assets/shots/endless.jpg" alt="endless" loading="lazy"><img src="assets/shots/daily.jpg" alt="daily" loading="lazy"><img src="assets/shots/achievements.jpg" alt="achievements" loading="lazy"></div></section>
+<section>
+<span class="kicker"><span data-en>How to play</span><span data-vi>Cách chơi</span></span>
+<h2><span data-en>Hold the line in four steps</span><span data-vi>Giữ tuyến phòng thủ trong 4 bước</span></h2>
+<div class="split"><div class="panel reveal"><img class="shot" src="assets/shots/boss.jpg" alt="Boss battle" loading="lazy"></div>
+<div class="timeline">
+<div class="step reveal"><span class="num">1</span><div><h3><span data-en>Pick your ship & drones</span><span data-vi>Chọn tàu & drone</span></h3><p><span data-en>Swipe through 11 ships, pair two drones that fly and fire beside you from the first second.</span><span data-vi>Vuốt chọn 11 tàu, ghép cặp drone bay và bắn cạnh bạn ngay từ giây đầu.</span></p></div></div>
+<div class="step reveal"><span class="num">2</span><div><h3><span data-en>Shoot, dodge, collect</span><span data-vi>Bắn, né, nhặt đồ</span></h3><p><span data-en>8 weapons level up to Lv5 — laser pierces, plasma splashes, lightning chains, cryo chills.</span><span data-vi>8 vũ khí lên tới Lv5 — laser xuyên, plasma nổ lan, sét dây chuyền, băng làm chậm.</span></p></div></div>
+<div class="step reveal"><span class="num">3</span><div><h3><span data-en>Break infection pods</span><span data-vi>Phá kén lây nhiễm</span></h3><p><span data-en>Protect the Earth Shield. If it hits zero, the stage must be replayed — no revive.</span><span data-vi>Bảo vệ Khiên Trái Đất. Về 0 là chơi lại màn — không hồi sinh.</span></p></div></div>
+<div class="step reveal"><span class="num">4</span><div><h3><span data-en>Evolve & conquer</span><span data-vi>Tiến hóa & chinh phục</span></h3><p><span data-en>Upgrade five tracks, evolve ships through Tier 0–4 and unlock black holes, fire feathers and eclipse blades.</span><span data-vi>Nâng 5 chỉ số, tiến hóa tàu Tier 0–4, mở hố đen, lông lửa và lưỡi nhật thực.</span></p></div></div>
+</div></div></section>
 
-<section class="panel reveal"><h2 data-en>The Fleet</h2><h2 data-vi>Đội Tàu</h2><div class="ships">
-<div class="ship"><img src="assets/ships/vaccine.webp" alt="Vaccine Fighter Mk.II"><div>Vaccine Fighter Mk.II</div><span>Free</span></div>
-<div class="ship"><img src="assets/ships/antibody.webp" alt="Antibody Interceptor"><div>Antibody Interceptor</div><span>Free</span></div>
-<div class="ship"><img src="assets/ships/whitecell.webp" alt="White Cell Bastion"><div>White Cell Bastion</div><span>Free</span></div>
-<div class="ship"><img src="assets/ships/ultraviolet.webp" alt="Ultraviolet Bastion"><div>Ultraviolet Bastion</div><span>◆ 1,500</span></div>
-<div class="ship"><img src="assets/ships/phoenix.webp" alt="Crimson Phoenix"><div>Crimson Phoenix</div><span>◆ 3,000</span></div>
-<div class="ship"><img src="assets/ships/golden.webp" alt="Golden Citadel"><div>Golden Citadel</div><span>◆ 4,500</span></div>
-<div class="ship"><img src="assets/ships/crystal.webp" alt="Crystal Sovereign"><div>Crystal Sovereign</div><span>◆ 12,000</span></div>
-<div class="ship"><img src="assets/ships/inferno.webp" alt="Inferno Dreadnought"><div>Inferno Dreadnought</div><span>◆ 15,000</span></div>
-<div class="ship"><img src="assets/ships/abyss.webp" alt="Abyss Carrier"><div>Abyss Carrier</div><span>◆ 19,500</span></div>
-<div class="ship"><img src="assets/ships/eclipse.webp" alt="Eclipse Titan"><div>Eclipse Titan</div><span>◆ 24,000</span></div>
-<div class="ship"><img src="assets/ships/void.webp" alt="Void Maw"><div>Void Maw</div><span>◆ 26,000</span></div>
+<section id="ships">
+<span class="kicker"><span data-en>The fleet</span><span data-vi>Đội tàu</span></span>
+<h2><span data-en>11 ships, 5 evolution tiers</span><span data-vi>11 chiến cơ, 5 dạng tiến hóa</span></h2>
+<p class="lead"><span data-en>Three free starters and eight premium ships, each paid ship with its own special attack.</span><span data-vi>Ba tàu miễn phí và tám tàu cao cấp, mỗi tàu trả phí có chiêu đặc biệt riêng.</span></p>
+<div class="ships"><article class="ship reveal"><img src="assets/ships/vaccine.webp" alt="Vaccine Fighter Mk.II" loading="lazy"><h3>Vaccine Fighter Mk.II</h3><p><span data-en>Balanced starter</span><span data-vi>Cân bằng cho người mới</span></p><span class="price"><span data-en>Free</span><span data-vi>Miễn phí</span></span></article><article class="ship reveal"><img src="assets/ships/antibody.webp" alt="Antibody Interceptor" loading="lazy"><h3>Antibody Interceptor</h3><p><span data-en>+15% fire rate</span><span data-vi>Tốc bắn +15%</span></p><span class="price"><span data-en>Free</span><span data-vi>Miễn phí</span></span></article><article class="ship reveal"><img src="assets/ships/whitecell.webp" alt="White Cell Bastion" loading="lazy"><h3>White Cell Bastion</h3><p><span data-en>+20% speed</span><span data-vi>Tốc độ +20%</span></p><span class="price"><span data-en>Free</span><span data-vi>Miễn phí</span></span></article><article class="ship reveal"><img src="assets/ships/ultraviolet.webp" alt="Ultraviolet Bastion" loading="lazy"><h3>Ultraviolet Bastion</h3><p><span data-en>UV Pulse</span><span data-vi>Xung UV</span></p><span class="price"><span data-en>◆ 1,500</span><span data-vi>◆ 1.500</span></span></article><article class="ship reveal"><img src="assets/ships/phoenix.webp" alt="Crimson Phoenix" loading="lazy"><h3>Crimson Phoenix</h3><p><span data-en>Fire Feather Rain</span><span data-vi>Mưa Lông Lửa</span></p><span class="price"><span data-en>◆ 3,000</span><span data-vi>◆ 3.000</span></span></article><article class="ship reveal"><img src="assets/ships/golden.webp" alt="Golden Citadel" loading="lazy"><h3>Golden Citadel</h3><p><span data-en>Four Turrets</span><span data-vi>Bốn Tháp Pháo</span></p><span class="price"><span data-en>◆ 4,500</span><span data-vi>◆ 4.500</span></span></article><article class="ship reveal"><img src="assets/ships/crystal.webp" alt="Crystal Sovereign" loading="lazy"><h3>Crystal Sovereign</h3><p><span data-en>Prism Refraction</span><span data-vi>Khúc Xạ Lăng Kính</span></p><span class="price"><span data-en>◆ 12,000</span><span data-vi>◆ 12.000</span></span></article><article class="ship reveal"><img src="assets/ships/inferno.webp" alt="Inferno Dreadnought" loading="lazy"><h3>Inferno Dreadnought</h3><p><span data-en>Rotor Barrage</span><span data-vi>Loạt Tên Lửa Lửa</span></p><span class="price"><span data-en>◆ 15,000</span><span data-vi>◆ 15.000</span></span></article><article class="ship reveal"><img src="assets/ships/abyss.webp" alt="Abyss Carrier" loading="lazy"><h3>Abyss Carrier</h3><p><span data-en>Carrier Launch</span><span data-vi>Phóng Tiêm Kích Con</span></p><span class="price"><span data-en>◆ 19,500</span><span data-vi>◆ 19.500</span></span></article><article class="ship reveal"><img src="assets/ships/eclipse.webp" alt="Eclipse Titan" loading="lazy"><h3>Eclipse Titan</h3><p><span data-en>Eclipse Blades</span><span data-vi>Lưỡi Nhật Thực</span></p><span class="price"><span data-en>◆ 24,000</span><span data-vi>◆ 24.000</span></span></article><article class="ship reveal"><img src="assets/ships/void.webp" alt="Void Maw" loading="lazy"><h3>Void Maw</h3><p><span data-en>Void Rift black hole</span><span data-vi>Hố đen Void Rift</span></p><span class="price"><span data-en>◆ 26,000</span><span data-vi>◆ 26.000</span></span></article></div>
+<div class="split">
+<div class="panel reveal"><h3 style="font-size:24px;margin-top:0">🔫 <span data-en>8 Weapons · Lv1–5</span><span data-vi>8 Vũ Khí · Lv1–5</span></h3><div class="chips"><span class="chip">⚡ <span data-en>Energy</span><span data-vi>Năng Lượng</span></span><span class="chip">✌️ <span data-en>Double</span><span data-vi>Đạn Đôi</span></span><span class="chip">🌟 <span data-en>Spread</span><span data-vi>Đạn Tỏa</span></span><span class="chip">🔦 <span data-en>Laser</span><span data-vi>Laser xuyên</span></span><span class="chip">🎯 <span data-en>Homing</span><span data-vi>Đạn Đuổi</span></span><span class="chip">💥 <span data-en>Plasma</span><span data-vi>Plasma nổ lan</span></span><span class="chip">🌩️ <span data-en>Lightning</span><span data-vi>Sét dây chuyền</span></span><span class="chip">❄️ <span data-en>Cryo Frost</span><span data-vi>Băng Cryo</span></span></div></div>
+<div class="panel reveal"><h3 style="font-size:24px;margin-top:0">🛸 <span data-en>10 Drones · Lv1–5</span><span data-vi>10 Drone · Lv1–5</span></h3><div class="chips"><span class="chip">🛸 Antibody Orbiter</span><span class="chip">🛸 Syringe Dart</span><span class="chip">🛸 UV Purifier</span><span class="chip">🛸 Missile Pod ◆800</span><span class="chip">🛸 Laser Orb ◆1,400</span><span class="chip">🛸 Cryo ◆1,600</span><span class="chip">🛸 Tesla ◆2,400</span><span class="chip">🛸 Pyro ◆3,000</span><span class="chip">🛸 Guardian ◆3,600</span><span class="chip">🛸 Rail ◆5,000</span></div></div>
 </div></section>
+
+<section id="gallery">
+<span class="kicker"><span data-en>Screenshots</span><span data-vi>Ảnh game</span></span>
+<h2><span data-en>See it in action</span><span data-vi>Xem game thực tế</span></h2>
+<div class="gallery"><figure class="phone reveal"><img src="assets/shots/home.jpg" alt="Home" loading="lazy"><figcaption><span data-en>Home</span><span data-vi>Trang chủ</span></figcaption></figure><figure class="phone reveal"><img src="assets/shots/equipment.jpg" alt="Equipment" loading="lazy"><figcaption><span data-en>Equipment</span><span data-vi>Trang bị</span></figcaption></figure><figure class="phone reveal"><img src="assets/shots/map.jpg" alt="62-chapter Map" loading="lazy"><figcaption><span data-en>62-chapter Map</span><span data-vi>Bản đồ 62 chương</span></figcaption></figure><figure class="phone reveal"><img src="assets/shots/boss.jpg" alt="Boss battle" loading="lazy"><figcaption><span data-en>Boss battle</span><span data-vi>Đấu boss</span></figcaption></figure><figure class="phone reveal"><img src="assets/shots/bossrush.jpg" alt="Boss Rush" loading="lazy"><figcaption><span data-en>Boss Rush</span><span data-vi>Đấu Trùm Liên Hoàn</span></figcaption></figure><figure class="phone reveal"><img src="assets/shots/endless.jpg" alt="Endless" loading="lazy"><figcaption><span data-en>Endless</span><span data-vi>Vô Tận</span></figcaption></figure><figure class="phone reveal"><img src="assets/shots/daily.jpg" alt="Daily Missions" loading="lazy"><figcaption><span data-en>Daily Missions</span><span data-vi>Nhiệm vụ hằng ngày</span></figcaption></figure><figure class="phone reveal"><img src="assets/shots/achievements.jpg" alt="Achievements" loading="lazy"><figcaption><span data-en>Achievements</span><span data-vi>Thành tựu</span></figcaption></figure></div>
+</section>
+
+<section>
+<span class="kicker">FAQ</span>
+<h2><span data-en>Questions, answered</span><span data-vi>Hỏi đáp</span></h2>
+<details class="faq reveal"><summary><span data-en>Is the game free?</span><span data-vi>Game có miễn phí không?</span></summary><p><span data-en>Yes. Play free with optional rewarded ads. Diamond packs are not real-money purchases in the current version.</span><span data-vi>Có. Chơi miễn phí với quảng cáo nhận thưởng tùy chọn. Gói kim cương chưa phải mua bằng tiền thật ở phiên bản hiện tại.</span></p></details><details class="faq reveal"><summary><span data-en>How many stages are there?</span><span data-vi>Có bao nhiêu màn?</span></summary><p><span data-en>62 chapters, 310 stages and 96 bosses — then endless generated bosses from chapter 63.</span><span data-vi>62 chương, 310 màn, 96 boss — rồi boss tạo vô tận từ chương 63.</span></p></details><details class="faq reveal"><summary><span data-en>What happens if Earth Shield reaches zero?</span><span data-vi>Khiên Trái Đất về 0 thì sao?</span></summary><p><span data-en>The stage is lost and must be replayed. No ad or diamond revive — protect the defense line!</span><span data-vi>Màn chơi thua và phải chơi lại. Không hồi sinh bằng quảng cáo hay kim cương — hãy giữ tuyến phòng thủ!</span></p></details><details class="faq reveal"><summary><span data-en>Which languages are supported?</span><span data-vi>Game hỗ trợ ngôn ngữ nào?</span></summary><p><span data-en>English and Vietnamese, switchable anytime in the menu.</span><span data-vi>Tiếng Anh và tiếng Việt, đổi bất cứ lúc nào trong menu.</span></p></details>
+</section>
+
+<div class="cta-band reveal">
+<h2><span data-en>Ready to defend Earth?</span><span data-vi>Sẵn sàng bảo vệ Trái Đất?</span></h2>
+<p><span data-en>Space Parasites: Earth Defense is coming soon to Google Play. Follow the developer site for launch news.</span><span data-vi>Space Parasites: Earth Defense sắp lên Google Play. Theo dõi trang nhà phát triển để biết tin ra mắt.</span></p>
+<a class="btn primary" href="#" onclick="return false">▶ <span data-en>Google Play — Coming Soon</span><span data-vi>Google Play — Sắp Ra Mắt</span></a>
+</div>
 </main>
-<footer>© 2026 TRAN VAN KHOA · <a href="privacy.html">Privacy Policy</a> · <a href="support.html">Support</a> · <a href="https://www.tokucolle.com/" target="_blank" rel="noopener">www.tokucolle.com</a> · <a href="mailto:support@tokucolle.com">support@tokucolle.com</a></footer>
-
+<footer>© 2026 <b>TRAN VAN KHOA</b> · <a href="privacy.html">Privacy Policy</a> · <a href="support.html">Support</a> · <a href="https://www.tokucolle.com/" target="_blank" rel="noopener">www.tokucolle.com</a> · <a href="mailto:support@tokucolle.com">support@tokucolle.com</a></footer>
 <script src="assets/js/three.min.js"></script>
 <script>
-(function(){
-"use strict";
-var reduced=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-var mobile=window.matchMedia("(max-width: 760px)").matches||("ontouchstart" in window&&navigator.hardwareConcurrency<=4);
-
-/* ---------- language ---------- */
+(function(){"use strict";
+var reduced=matchMedia("(prefers-reduced-motion: reduce)").matches;
 var setLang=function(l){document.body.classList.toggle("vi",l==="vi");document.documentElement.lang=l;
 try{localStorage.setItem("sp-lang",l)}catch(e){}
 document.querySelectorAll(".lang button").forEach(function(b){b.classList.toggle("on",b.dataset.l===l)});};
 document.querySelectorAll(".lang button").forEach(function(b){b.onclick=function(){setLang(b.dataset.l)};});
-var saved="en";try{saved=localStorage.getItem("sp-lang")||"en"}catch(e){} setLang(saved);
-
-/* ---------- scroll reveal ---------- */
+var saved="en";try{saved=localStorage.getItem("sp-lang")||"en"}catch(e){}setLang(saved);
 if("IntersectionObserver" in window&&!reduced){
-var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target);}});},{threshold:.12});
+var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target);}});},{threshold:.1});
 document.querySelectorAll(".reveal").forEach(function(el){io.observe(el);});
-}else{document.querySelectorAll(".reveal").forEach(function(el){el.classList.add("in");});}
-
-/* ---------- 3D tilt ship cards ---------- */
-if(!reduced&&window.matchMedia("(hover:hover)").matches){
-document.querySelectorAll(".ship").forEach(function(card){
-card.addEventListener("pointermove",function(ev){
-var r=card.getBoundingClientRect(),x=(ev.clientX-r.left)/r.width,y=(ev.clientY-r.top)/r.height;
-card.style.transform="rotateY("+((x-.5)*22)+"deg) rotateX("+((.5-y)*18)+"deg) translateY(-4px)";
-card.style.setProperty("--mx",(x*100)+"%");card.style.setProperty("--my",(y*100)+"%");});
-card.addEventListener("pointerleave",function(){card.style.transform="";});
-});}
-
-/* ---------- Three.js scene ---------- */
+}else document.querySelectorAll(".reveal").forEach(function(el){el.classList.add("in");});
+if(!reduced&&matchMedia("(hover:hover)").matches){
+document.querySelectorAll(".ship").forEach(function(c){
+c.addEventListener("pointermove",function(ev){var r=c.getBoundingClientRect();
+c.style.transform="rotateY("+(((ev.clientX-r.left)/r.width-.5)*18)+"deg) rotateX("+((.5-(ev.clientY-r.top)/r.height)*14)+"deg) translateY(-5px)";});
+c.addEventListener("pointerleave",function(){c.style.transform="";});});}
+/* tasteful 3D: floating Earth + orbiting ships + viruses in hero card */
 var canvas=document.getElementById("bg3d");
-function fallback(){canvas.style.display="none";
-document.body.style.background="radial-gradient(1000px 600px at 80% -10%,#3b1470,transparent),radial-gradient(800px 500px at 0 20%,#1b0b4d,transparent),#07031f";}
-if(typeof THREE==="undefined"){fallback();return;}
-var renderer;
-try{renderer=new THREE.WebGLRenderer({canvas:canvas,antialias:!mobile,alpha:false,powerPreference:"high-performance"});}
-catch(e){fallback();return;}
-renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,mobile?1.5:2));
-renderer.setSize(innerWidth,innerHeight);
-
+if(typeof THREE==="undefined"||!canvas)return;
+var renderer;try{renderer=new THREE.WebGLRenderer({canvas:canvas,alpha:true,antialias:true});}catch(e){return;}
+function size(){var r=canvas.parentElement.getBoundingClientRect();
+renderer.setPixelRatio(Math.min(devicePixelRatio||1,1.8));renderer.setSize(r.width,r.height,false);}
+size();addEventListener("resize",size);
 var scene=new THREE.Scene();
-scene.fog=new THREE.FogExp2(0x07031f,0.012);
-var camera=new THREE.PerspectiveCamera(58,innerWidth/innerHeight,0.1,300);
-camera.position.set(0,0.6,17);
-
-scene.add(new THREE.AmbientLight(0x8877ff,0.75));
-var sun=new THREE.DirectionalLight(0xffffff,2.1);sun.position.set(14,7,10);scene.add(sun);
-var rim=new THREE.PointLight(0xff3d8a,60,60);rim.position.set(-13,-4,6);scene.add(rim);
-var fill=new THREE.PointLight(0x37e0ff,40,60);fill.position.set(11,-7,8);scene.add(fill);
-
-/* stars */
-function makeStars(count,size,color,spread){
-var g=new THREE.BufferGeometry(),pos=new Float32Array(count*3);
-for(var i=0;i<count;i++){pos[i*3]=(Math.random()-.5)*spread;pos[i*3+1]=(Math.random()-.5)*spread*.62;pos[i*3+2]=-14-Math.random()*70;}
-g.setAttribute("position",new THREE.BufferAttribute(pos,3));
-return new THREE.Points(g,new THREE.PointsMaterial({color:color,size:size,sizeAttenuation:true,transparent:true,opacity:.9,depthWrite:false}));}
-var stars1=makeStars(mobile?700:1600,0.14,0xffffff,150);
-var stars2=makeStars(mobile?350:800,0.24,0x9fd8ff,130);
-var stars3=makeStars(mobile?180:420,0.3,0xffc233,120);
-scene.add(stars1,stars2,stars3);
-
-/* nebula sprites (procedural radial glow) */
-function glowTexture(hex){
-var c=document.createElement("canvas");c.width=c.height=256;var x=c.getContext("2d");
-var g=x.createRadialGradient(128,128,0,128,128,128);
-g.addColorStop(0,hex);g.addColorStop(0.4,hex+"55");g.addColorStop(1,"transparent");
-x.fillStyle=g;x.fillRect(0,0,256,256);
-return new THREE.CanvasTexture(c);}
-[["#5b21b6",-26,10,-42,64],["#db2777",28,-12,-48,56],["#0369a1",6,20,-55,70]].forEach(function(n){
-var s=new THREE.Sprite(new THREE.SpriteMaterial({map:glowTexture(n[0]),transparent:true,opacity:.5,depthWrite:false}));
-s.position.set(n[1],n[2],n[3]);s.scale.set(n[4],n[4]*.7,1);scene.add(s);});
-
-/* Earth — procedural texture + atmosphere */
-function earthTexture(){
-var c=document.createElement("canvas");c.width=1024;c.height=512;var x=c.getContext("2d");
-var ocean=x.createLinearGradient(0,0,0,512);
-ocean.addColorStop(0,"#1d4ed8");ocean.addColorStop(.5,"#0ea5e9");ocean.addColorStop(1,"#1e3a8a");
-x.fillStyle=ocean;x.fillRect(0,0,1024,512);
-var seed=7,rand=function(){seed=(seed*16807)%2147483647;return seed/2147483647;};
-for(var i=0;i<46;i++){ /* continents */
-var cx=rand()*1024,cy=90+rand()*330,r=26+rand()*85;
-x.fillStyle=i%3?"#16a34a":"#65a30d";
-for(var j=0;j<26;j++){var a=rand()*Math.PI*2,d=rand()*r;
-x.beginPath();x.arc(cx+Math.cos(a)*d*1.7,cy+Math.sin(a)*d*.8,7+rand()*r*.42,0,7);x.fill();}}
-x.fillStyle="rgba(255,255,255,.92)";x.fillRect(0,0,1024,34);x.fillRect(0,478,1024,34); /* ice caps */
-for(var k=0;k<170;k++){x.fillStyle="rgba(255,255,255,"+(0.10+rand()*0.28)+")"; /* clouds */
-x.beginPath();x.ellipse(rand()*1024,rand()*512,26+rand()*90,5+rand()*13,0,0,7);x.fill();}
+var camera=new THREE.PerspectiveCamera(55,1.15,.1,100);camera.position.set(0,.4,15);
+scene.add(new THREE.AmbientLight(0xffffff,.95));
+var sun=new THREE.DirectionalLight(0xffffff,1.6);sun.position.set(8,6,10);scene.add(sun);
+function earthTex(){var c=document.createElement("canvas");c.width=512;c.height=256;var x=c.getContext("2d");
+var g=x.createLinearGradient(0,0,0,256);g.addColorStop(0,"#38bdf8");g.addColorStop(1,"#2563eb");
+x.fillStyle=g;x.fillRect(0,0,512,256);var s=7,rnd=function(){s=(s*16807)%2147483647;return s/2147483647;};
+for(var i=0;i<30;i++){x.fillStyle=i%3?"#22c55e":"#84cc16";var cx=rnd()*512,cy=45+rnd()*165,r=14+rnd()*42;
+for(var j=0;j<16;j++){x.beginPath();x.arc(cx+(rnd()-.5)*r*2.6,cy+(rnd()-.5)*r*1.2,4+rnd()*r*.4,0,7);x.fill();}}
+x.fillStyle="rgba(255,255,255,.9)";x.fillRect(0,0,512,16);x.fillRect(0,240,512,16);
 var t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;return t;}
-var earthGroup=new THREE.Group();earthGroup.position.set(6.4,-1.4,-4);scene.add(earthGroup);
-var earth=new THREE.Mesh(new THREE.SphereGeometry(4.6,48,48),
-new THREE.MeshStandardMaterial({map:earthTexture(),roughness:.85,metalness:.05}));
-earthGroup.add(earth);
-var atmosphere=new THREE.Mesh(new THREE.SphereGeometry(4.95,48,48),new THREE.ShaderMaterial({
-vertexShader:"varying vec3 vN;void main(){vN=normalize(normalMatrix*normal);gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.0);}",
-fragmentShader:"varying vec3 vN;void main(){float i=pow(0.72-dot(vN,vec3(0.0,0.0,1.0)),3.2);gl_FragColor=vec4(0.25,0.65,1.0,1.0)*i*1.6;}",
-blending:THREE.AdditiveBlending,side:THREE.BackSide,transparent:true,depthWrite:false}));
-earthGroup.add(atmosphere);
-/* defense ring */
-var ring=new THREE.Mesh(new THREE.TorusGeometry(6.1,0.035,10,140),
-new THREE.MeshBasicMaterial({color:0x37e0ff,transparent:true,opacity:.75}));
-ring.rotation.x=Math.PI/2.35;earthGroup.add(ring);
-var ring2=new THREE.Mesh(new THREE.TorusGeometry(6.7,0.022,10,140),
-new THREE.MeshBasicMaterial({color:0xffc233,transparent:true,opacity:.55}));
-ring2.rotation.x=Math.PI/1.9;ring2.rotation.y=.5;earthGroup.add(ring2);
-
-/* orbiting ships (real game sprites) */
-var loader=new THREE.TextureLoader();
-var shipFiles=["vaccine","phoenix","void","eclipse","golden","crystal"];
-var orbiters=[];
-shipFiles.forEach(function(name,i){
-loader.load("assets/ships/"+name+".webp",function(tex){
-tex.colorSpace=THREE.SRGBColorSpace;
+var grp=new THREE.Group();grp.position.set(0,-.4,-2);scene.add(grp);
+var earth=new THREE.Mesh(new THREE.SphereGeometry(3.4,40,40),new THREE.MeshStandardMaterial({map:earthTex(),roughness:.8}));
+grp.add(earth);
+[[4.6,0x0dbd8b,.7],[5.2,0xffb703,.5]].forEach(function(r){
+var ring=new THREE.Mesh(new THREE.TorusGeometry(r[0],.03,8,120),new THREE.MeshBasicMaterial({color:r[1],transparent:true,opacity:r[2]}));
+ring.rotation.x=Math.PI/2.3;grp.add(ring);});
+var loader=new THREE.TextureLoader(),orbiters=[];
+["vaccine","phoenix","void","golden"].forEach(function(n,i){
+loader.load("assets/ships/"+n+".webp",function(tex){tex.colorSpace=THREE.SRGBColorSpace;
 var sp=new THREE.Sprite(new THREE.SpriteMaterial({map:tex,transparent:true,depthWrite:false}));
-var s=1.5+(i%3)*0.35;sp.scale.set(s,s,1);scene.add(sp);
-orbiters.push({sp:sp,r:8.6+i*0.85,speed:(0.10+((i*37)%10)*0.012)*(i%2?-1:1),phase:i*1.13,tilt:0.34+((i*53)%10)*0.03,bob:0.5+i*0.16});
-});});
-
-/* spiky viruses */
-function makeVirus(color,scale){
-var grp=new THREE.Group();
-var core=new THREE.Mesh(new THREE.IcosahedronGeometry(0.55,2),
-new THREE.MeshStandardMaterial({color:color,roughness:.45,metalness:.15,emissive:color,emissiveIntensity:.22}));
-grp.add(core);
-var spikeGeo=new THREE.ConeGeometry(0.11,0.55,7);
-var spikeMat=new THREE.MeshStandardMaterial({color:color,roughness:.5,emissive:color,emissiveIntensity:.15});
-var tipGeo=new THREE.SphereGeometry(0.13,10,10);
-for(var i=0;i<26;i++){
-var dir=new THREE.Vector3(Math.random()-.5,Math.random()-.5,Math.random()-.5).normalize();
-var spike=new THREE.Mesh(spikeGeo,spikeMat);
-spike.position.copy(dir.clone().multiplyScalar(0.72));
-spike.quaternion.setFromUnitVectors(new THREE.Vector3(0,1,0),dir);
-grp.add(spike);
-var tip=new THREE.Mesh(tipGeo,spikeMat);
-tip.position.copy(dir.clone().multiplyScalar(1.02));grp.add(tip);}
-grp.scale.setScalar(scale);return grp;}
-var viruses=[];
-[[0x22c55e,1.15,-11,4.6,-7],[0xa855f7,0.85,-8.2,-4.8,-5],[0xff3d8a,0.7,12.6,5.6,-9],
-[0x84cc16,0.6,-13.5,-0.6,-11],[0xe11d48,0.95,14,-5.4,-12]].forEach(function(v,i){
-var m=makeVirus(v[0],v[1]);m.position.set(v[2],v[3],v[4]);scene.add(m);
-viruses.push({m:m,baseY:v[3],phase:i*1.7,spin:0.25+i*0.08});});
-
-/* floating shards */
-var shards=new THREE.Group();
-for(var si=0;si<(mobile?26:60);si++){
-var shard=new THREE.Mesh(new THREE.OctahedronGeometry(0.1+Math.random()*0.22),
-new THREE.MeshStandardMaterial({color:si%3?0x7c5cff:0xffc233,roughness:.3,metalness:.6,emissive:si%3?0x3b1d99:0x7a4d00,emissiveIntensity:.5}));
-shard.position.set((Math.random()-.5)*36,(Math.random()-.5)*19,-3-Math.random()*16);
-shard.rotation.set(Math.random()*3,Math.random()*3,Math.random()*3);
-shards.add(shard);}
-scene.add(shards);
-
-/* interaction: mouse / touch parallax + scroll camera */
-var targetX=0,targetY=0,curX=0,curY=0,scrollT=0;
-function onPointer(cx,cy){targetX=(cx/innerWidth-.5)*2;targetY=(cy/innerHeight-.5)*2;}
-addEventListener("pointermove",function(e){onPointer(e.clientX,e.clientY);},{passive:true});
-addEventListener("touchmove",function(e){if(e.touches[0])onPointer(e.touches[0].clientX,e.touches[0].clientY);},{passive:true});
-addEventListener("scroll",function(){
-var max=document.documentElement.scrollHeight-innerHeight;
-scrollT=max>0?Math.min(1,scrollY/max):0;},{passive:true});
-addEventListener("resize",function(){
-camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();
-renderer.setSize(innerWidth,innerHeight);});
-
-var clock=new THREE.Clock(),running=true,rafId=null;
-document.addEventListener("visibilitychange",function(){
-running=!document.hidden;
-if(running&&!reduced&&rafId===null){clock.getDelta();loop();}});
-function frame(){
-var t=clock.getElapsedTime();
-curX+=(targetX-curX)*0.045;curY+=(targetY-curY)*0.045;
-earth.rotation.y=t*0.045;
-earthGroup.position.y=-1.4+Math.sin(t*0.5)*0.22+scrollT*2.6;
-earthGroup.position.x=6.4-scrollT*10.5;
-ring.rotation.z=t*0.25;ring2.rotation.z=-t*0.18;
-stars1.rotation.z=t*0.004;stars2.rotation.z=-t*0.006;stars3.rotation.z=t*0.003;
-orbiters.forEach(function(o){
-var a=t*o.speed+o.phase;
-o.sp.position.set(
-earthGroup.position.x+Math.cos(a)*o.r,
-earthGroup.position.y+Math.sin(a)*o.r*o.tilt+Math.sin(t*1.4+o.phase)*0.22,
-earthGroup.position.z+Math.sin(a)*o.r*0.55);
-var depth=1+Math.sin(a)*0.22;o.sp.scale.set(o.bob*2.4*depth,o.bob*2.4*depth,1);});
-viruses.forEach(function(v){
-v.m.rotation.y=t*v.spin;v.m.rotation.x=t*v.spin*0.6;
-v.m.position.y=v.baseY+Math.sin(t*0.9+v.phase)*0.45+scrollT*3.2;});
-shards.rotation.y=t*0.03;shards.position.y=scrollT*4.5;
-camera.position.x=curX*2.3;
-camera.position.y=0.6-curY*1.5-scrollT*1.6;
-camera.position.z=17-scrollT*2.4;
-camera.lookAt(curX*0.8,-scrollT*0.7,0);
+sp.scale.set(1.5,1.5,1);scene.add(sp);
+orbiters.push({sp:sp,r:5.6+i*.7,speed:(.16+i*.03)*(i%2?-1:1),phase:i*1.6});});});
+function virus(color,scale,x,y){var g=new THREE.Group();
+g.add(new THREE.Mesh(new THREE.IcosahedronGeometry(.5,2),new THREE.MeshStandardMaterial({color:color,roughness:.5,emissive:color,emissiveIntensity:.15})));
+for(var i=0;i<20;i++){var d=new THREE.Vector3(Math.random()-.5,Math.random()-.5,Math.random()-.5).normalize();
+var spike=new THREE.Mesh(new THREE.ConeGeometry(.1,.5,7),new THREE.MeshStandardMaterial({color:color,roughness:.5}));
+spike.position.copy(d.clone().multiplyScalar(.65));
+spike.quaternion.setFromUnitVectors(new THREE.Vector3(0,1,0),d);g.add(spike);}
+g.scale.setScalar(scale);g.position.set(x,y,-1);scene.add(g);return g;}
+var viruses=[virus(0x22c55e,.9,-5.4,3.2),virus(0xa855f7,.7,5.6,3.6),virus(0xff5d8f,.6,-5.8,-3.4)];
+var tx=0,ty=0,cx=0,cy=0;
+addEventListener("pointermove",function(e){tx=(e.clientX/innerWidth-.5)*2;ty=(e.clientY/innerHeight-.5)*2;},{passive:true});
+var clock=new THREE.Clock(),running=true,raf=null;
+document.addEventListener("visibilitychange",function(){running=!document.hidden;
+if(running&&!reduced&&raf===null)loop();});
+function frame(){var t=clock.getElapsedTime();cx+=(tx-cx)*.05;cy+=(ty-cy)*.05;
+earth.rotation.y=t*.12;grp.position.y=-.4+Math.sin(t*.7)*.25;
+orbiters.forEach(function(o){var a=t*o.speed+o.phase;
+o.sp.position.set(Math.cos(a)*o.r,grp.position.y+Math.sin(a)*o.r*.36,-2+Math.sin(a)*2.2);});
+viruses.forEach(function(v,i){v.rotation.y=t*(.4+i*.12);v.position.y+=Math.sin(t*1.3+i*2)*.0025;});
+camera.position.x=cx*1.6;camera.position.y=.4-cy*1.1;camera.lookAt(0,0,0);
 renderer.render(scene,camera);}
-function loop(){if(!running){rafId=null;return;}rafId=requestAnimationFrame(loop);frame();}
-if(reduced){frame();}else{loop();}
+function loop(){if(!running){raf=null;return;}raf=requestAnimationFrame(loop);frame();}
+if(reduced)frame();else loop();
 })();
 </script></body></html>
