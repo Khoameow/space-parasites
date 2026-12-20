@@ -1,0 +1,4 @@
+# app-ads.txt — Space Parasites: Earth Defense
+# Replace the placeholder with your Unity LevelPlay publisher ID before production.
+# Format: unity.com, [PUBLISHER ID], DIRECT, [HEX_PLACEHOLDER_1]
+unity.com, [PUBLISHER ID], DIRECT, [HEX_PLACEHOLDER_1]
